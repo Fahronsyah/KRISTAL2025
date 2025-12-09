@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Interaktif - Clearland GIS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style-peta.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="cek-harga.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i></a>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i> CLEARLAND <span class="badge-beta">GIS BETA</span>
+            </div>
+        </div>
+        <div class="search-bar-map">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" value="Sentul City, Bogor, Jawa Barat" id="mapSearch">
+        </div>
+        <div class="nav-right">
+            <button class="btn-profile"><i class="fa-regular fa-user"></i></button>
+        </div>
+    </nav>
+
+    <div class="gis-container">
+        
+        <aside class="sidebar-gis">
+            
+            <div class="menu-group">
+                <h3><i class="fa-solid fa-layer-group"></i> Layer Peta</h3>
+                
+                <div class="accordion-item">
+                    <div class="acc-head active">
+                        <span>Base Map</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="acc-body">
+                        <label class="radio-box">
+                            <input type="radio" name="basemap" checked> 
+                            <span>Satelit (Citra)</span>
+                        </label>
+                        <label class="radio-box">
+                            <input type="radio" name="basemap"> 
+                            <span>Jalan (Street)</span>
+                        </label>
+                        <label class="radio-box">
+                            <input type="radio" name="basemap"> 
+                            <span>Hybrid</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="acc-head active">
+                        <span>Zona Tata Ruang (RDTR)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="acc-body">
+                        <label class="check-box">
+                            <input type="checkbox" checked> 
+                            <span class="color-dot red"></span> Kawasan Perdagangan
+                        </label>
+                        <label class="check-box">
+                            <input type="checkbox" checked> 
+                            <span class="color-dot yellow"></span> Kawasan Perumahan
+                        </label>
+                        <label class="check-box">
+                            <input type="checkbox"> 
+                            <span class="color-dot green"></span> Ruang Terbuka Hijau
+                        </label>
+                        <label class="check-box">
+                            <input type="checkbox"> 
+                            <span class="color-dot purple"></span> Kawasan Industri
+                        </label>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="acc-head">
+                        <span>Analisis Risiko</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="acc-body hidden">
+                        <label class="check-box">
+                            <input type="checkbox"> 
+                            <span><i class="fa-solid fa-water"></i> Rawan Banjir</span>
+                        </label>
+                        <label class="check-box">
+                            <input type="checkbox"> 
+                            <span><i class="fa-solid fa-hill-rockslide"></i> Rawan Longsor</span>
+                        </label>
+                        <label class="check-box">
+                            <input type="checkbox"> 
+                            <span><i class="fa-solid fa-seedling"></i> Lahan Sawah Dilindungi (LSD)</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="analysis-summary">
+                <h4>Hasil Analisis Lokasi</h4>
+                <div class="stat-row">
+                    <span>Zona:</span>
+                    <span class="tag-red">Komersial (Merah)</span>
+                </div>
+                <div class="stat-row">
+                    <span>Harga Rata2:</span>
+                    <strong>Rp 5.2jt / m²</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Risiko:</span>
+                    <span class="text-green">Rendah (Aman)</span>
+                </div>
+                <button class="btn-detail-full">Lihat Detail Lengkap</button>
+            </div>
+
+        </aside>
+
+        <main class="map-wrapper">
+            <div class="map-image"></div>
+            
+            <div class="map-controls">
+                <button class="ctrl-btn" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                <button class="ctrl-btn" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                <button class="ctrl-btn active" title="Lokasi Saya"><i class="fa-solid fa-crosshairs"></i></button>
+                <button class="ctrl-btn" title="Ukur Jarak"><i class="fa-solid fa-ruler"></i></button>
+            </div>
+
+            <div class="map-legend">
+                <h5>Legenda</h5>
+                <div class="legend-item"><span class="box red"></span> Perdagangan</div>
+                <div class="legend-item"><span class="box yellow"></span> Pemukiman</div>
+                <div class="legend-item"><span class="box green"></span> RTH / Tani</div>
+            </div>
+
+            <div class="map-pin" style="top: 40%; left: 50%;">
+                <div class="pin-pulse"></div>
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="pin-tooltip">
+                    <strong>Lokasi Terpilih</strong><br>
+                    Jl. Sentul City
+                </div>
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

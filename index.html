@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clearland - Verified Land Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0F2C59; /* Trust & Legal */
+            --accent-blue: #375F9D;
+            --primary-green: #10B981; /* Verified & Feasible */
+            --accent-gold: #F59E0B; /* Premium/Value */
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 44, 89, 0.8), rgba(15, 44, 89, 0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1932&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Search Box */
+        .search-container {
+            background: var(--white);
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 15px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 0 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #0d9668;
+        }
+
+        /* Smart Filters */
+        .smart-filters {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-chip {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* --- MARKETPLACE SECTION --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        /* Grid Listings */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: 0.3s;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            position: relative;
+        }
+
+        /* Badges */
+        .badge-verified {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .badge-ai {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--white);
+            color: var(--primary-blue);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-gray);
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .location {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #F1F5F9;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        /* Feasibility Indicator Mini */
+        .feasibility-bar {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feasibility-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            background: #D1FAE5;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        
+        .feasibility-tag.warning {
+            color: #B45309;
+            background: #FEF3C7;
+        }
+
+        /* --- AI BANNER SECTION --- */
+        .ai-banner {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, #1e40af 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-content {
+            z-index: 2;
+            max-width: 60%;
+        }
+
+        .ai-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-btn {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .search-container { flex-direction: column; padding: 10px; }
+            .search-btn { margin-top: 10px; padding: 10px; }
+            .ai-banner { flex-direction: column; text-align: center; }
+            .ai-content { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> CLEARLAND
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Beli Tanah</a></li>
+            <li><a href="#">Jual Tanah</a></li>
+            <li><a href="#">Layanan Legal</a></li>
+            <li><a href="#">Cek Harga AI</a></li>
+        </ul>
+        <a href="#" class="btn-primary">Daftar / Masuk</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Verified Land. <br> Smarter Decisions.</h1>
+        <p>Marketplace tanah pertama dengan verifikasi legal & analisis nilai AI.</p>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Cari lokasi, kota, atau daerah...">
+            <button class="search-btn"><i class="fa-solid fa-search"></i> Cari</button>
+        </div>
+
+        <div class="smart-filters" id="categoryFilters">
+            <div class="filter-chip active" data-category="all">
+                <i class="fa-solid fa-border-all"></i> Semua
+            </div>
+            <div class="filter-chip" data-category="residential">
+                <i class="fa-solid fa-house"></i> Perumahan
+            </div>
+            <div class="filter-chip" data-category="industrial">
+                <i class="fa-solid fa-industry"></i> Industri
+            </div>
+            <div class="filter-chip" data-category="commercial">
+                <i class="fa-solid fa-shop"></i> Ruko/Bisnis
+            </div>
+            <div class="filter-chip" data-category="agricultural">
+                <i class="fa-solid fa-wheat-awn"></i> Pertanian
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <div class="ai-banner">
+            <div class="ai-content">
+                <h3><i class="fa-solid fa-robot"></i> AI Land Value Analysis</h3>
+                <p>Bingung harga tanah kemahalan? Gunakan AI kami untuk melihat prediksi kenaikan harga dan perbandingan pasar dalam hitungan detik.</p>
+                <button class="ai-btn">Coba Analisis Sekarang</button>
+            </div>
+            <div style="font-size: 8rem; opacity: 0.2; position: absolute; right: 20px;">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Rekomendasi Terverifikasi</h2>
+                <p>Tanah dengan legalitas SHM/SHGB yang telah divalidasi tim Clearland.</p>
+            </div>
+            <a href="#" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">Lihat Semua &rarr;</a>
+        </div>
+
+        <div class="listings-grid" id="listingsContainer">
+            </div>
+
+    </div>
+
+    <script>
+        // Mock Data based on Document "CLEARLAND"
+        // Menggunakan data contoh seperti "Kawasan Industri", "Perumahan", dll.
+        const properties = [
+            {
+                id: 1,
+                title: "Tanah Komersial Pinggir Jalan Raya",
+                location: "Sentul City, Bogor",
+                price: "Rp 1.5 M",
+                pricePerM: "Rp 5jt/m²",
+                area: 300,
+                type: "SHM",
+                category: "commercial",
+                image: "https://images.unsplash.com/photo-1544984243-ec57ea16fe25?q=80&w=1000&auto=format&fit=crop",
+                aiStatus: "Undervalued",
+                feasibility: "Layak Bangun"
+            },
+            {
+                id: 2,
+                title: "Kavling Siap Bangun Cluster",
+                location: "BSD City, Tangerang",
+                price: "Rp 850 Jt",
+                pricePerM: "Rp 7jt/m²",
+                area: 120,
+                type: "SHGB",
+                category: "residential",
+                image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop",
+                aiStatus: "Fair Price",
+                feasibility: "Zona Kuning"
+            },
+            {
+                id: 3,
+                title: "Lahan Zona Industri Delta Silicon",
+                location: "Cikarang, Bekasi",
+                price: "Rp 15 M",
+                pricePerM: "Rp 3jt/m²",
+                area: 5000,
+                type: "SHGB",
+                category: "industrial",
+                image: "https://images.unsplash.com/photo-1590483017726-2615456f9035?q=80&w=1000&auto=format&fit=crop",
+                aiStatus: "High Growth",
+                feasibility: "Layak Bangun"
+            },
+            {
+                id: 4,
+                title: "Tanah Sawah Produktif",
+                location: "Ubud, Bali",
+                price: "Rp 3.2 M",
+                pricePerM: "Rp 1.5jt/m²",
+                area: 2100,
+                type: "SHM",
+                category: "agricultural",
+                image: "https://images.unsplash.com/photo-1533038590840-1cde6e668a91?q=80&w=1000&auto=format&fit=crop",
+                aiStatus: "Rising Star",
+                feasibility: "Lahan Hijau"
+            },
+            {
+                id: 5,
+                title: "Tanah Hook View Pegunungan",
+                location: "Dago Pakar, Bandung",
+                price: "Rp 2.1 M",
+                pricePerM: "Rp 4.5jt/m²",
+                area: 450,
+                type: "SHM",
+                category: "residential",
+                image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?q=80&w=1000&auto=format&fit=crop",
+                aiStatus: "Undervalued",
+                feasibility: "Perlu Cut & Fill"
+            },
+            {
+                id: 6,
+                title: "Ruko Gandeng Strategis",
+                location: "Kelapa Gading, Jakarta",
+                price: "Rp 8 M",
+                pricePerM: "Rp 25jt/m²",
+                area: 320,
+                type: "SHM",
+                category: "commercial",
+                image: "https://images.unsplash.com/photo-1481437642641-2f0ae875f836?q=80&w=1000&auto=format&fit=crop",
+                aiStatus: "Overvalued",
+                feasibility: "Layak Bangun"
+            }
+        ];
+
+        // Function to Render Properties
+        function renderProperties(filter = 'all') {
+            const container = document.getElementById('listingsContainer');
+            container.innerHTML = ''; // Clear existing
+
+            const filteredProps = filter === 'all' 
+                ? properties 
+                : properties.filter(p => p.category === filter);
+
+            filteredProps.forEach(prop => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                // Logic for badge color based on feasibility
+                let feasClass = 'feasibility-tag';
+                if(prop.feasibility.includes('Perlu') || prop.feasibility.includes('Zona Kuning')) {
+                    feasClass += ' warning';
+                }
+
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${prop.image}" alt="${prop.title}" style="width:100%; height:100%; object-fit:cover;">
+                        <div class="badge-verified"><i class="fa-solid fa-shield-virus"></i> VERIFIED</div>
+                        <div class="badge-ai"><i class="fa-solid fa-wand-magic-sparkles"></i> ${prop.aiStatus}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="price">${prop.price} <span>${prop.pricePerM}</span></div>
+                        <div class="title">${prop.title}</div>
+                        <div class="location"><i class="fa-solid fa-location-dot"></i> ${prop.location}</div>
+                        
+                        <div class="specs">
+                            <div class="spec-item"><i class="fa-solid fa-ruler-combined"></i> ${prop.area} m²</div>
+                            <div class="spec-item"><i class="fa-solid fa-file-contract"></i> ${prop.type}</div>
+                        </div>
+
+                        <div class="feasibility-bar">
+                            <span style="font-size:0.8rem; color:#888;">Kelayakan:</span>
+                            <div class="${feasClass}">${prop.feasibility}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize
+        renderProperties();
+
+        // Filter Logic
+        const filterChips = document.querySelectorAll('.filter-chip');
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function() {
+                // Remove active class from all
+                filterChips.forEach(c => c.classList.remove('active'));
+                // Add active to clicked
+                this.classList.add('active');
+                // Filter data
+                const category = this.getAttribute('data-category');
+                renderProperties(category);
+            });
+        });
+
+    </script>
+</body>
+</html>
